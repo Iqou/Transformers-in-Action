@@ -1,6 +1,6 @@
 # Transformers in Action
 
-For Task 3, I worked through Chapters 1–6 of Nicole Koenigstein’s *Transformers in Action*. I started with attention, then built an encoder and decoder forward pass in NumPy and trained small PyTorch models. In the latest chapters, I compared preference alignment methods, built a retrieval pipeline, and traced an answer back to two tables in a PDF. Each notebook includes my notes, saved outputs, and a worked exercise.
+For Task 3, I worked through Chapters 1–8 of Nicole Koenigstein’s *Transformers in Action*. I started with attention and built an encoder and decoder forward pass in NumPy. After experimenting with text generation and retrieval, I trained small specialist models and tested how adapter rank and quantization affected a controlled training problem. Each notebook includes my notes, saved outputs, and a worked exercise.
 
 ## Part 1 · Foundations of modern transformer models
 
@@ -22,10 +22,12 @@ For Task 3, I worked through Chapters 1–6 of Nicole Koenigstein’s *Transform
 | Chapter | Notebook | What I did |
 | --- | --- | --- |
 | 06 | [Multimodal models](Chapter_06_multimodal_models.ipynb) | Turned images, video, and audio into feature sequences. I rendered a generated PDF, then retrieved and compared two table regions with their page numbers. |
+| 07 | [Efficient and specialized small language models](Chapter_07_efficient_and_specialized_small_language_models.ipynb) | Trained a small encoder for Financial PhraseBank sentiment classification and checked macro F1 against a majority-label baseline. I also fine-tuned two small response models for empathetic replies and English–Spanish translation. |
+| 08 | [Training and evaluating large language models](Chapter_08_training_and_evaluating_llms.ipynb) | Ran a hyperparameter sweep and selected the checkpoint on validation data. I compared LoRA ranks and tried weight decomposition, 4-bit packing, and low-rank calibration. |
 
 ## How I ran the notebooks
 
-I ran the six notebooks on a CPU using Python 3.9.13. I used NumPy for the numerical examples and Matplotlib for plots. Chapters 3 and 5 also use PyTorch, and Chapter 6 uses pypdfium2 to render PDF pages. Once the Python packages are installed, the notebooks run without model downloads or API keys.
+I ran the eight notebooks on a CPU using Python 3.9.13. I used NumPy for the numerical examples and Matplotlib for plots. Chapters 3, 5, 7, and 8 also use PyTorch, and Chapter 6 uses pypdfium2 to render PDF pages. The notebooks run without model downloads or API keys. Chapter 7 needs internet access to fetch its dataset on the first run.
 
 ~~~bash
 git clone https://github.com/Iqou/Transformers-in-Action.git
@@ -47,7 +49,11 @@ On macOS or Linux, use the environment’s Python executable.
 .venv/bin/python -m notebook
 ~~~
 
-Open a notebook from the table and run the cells from top to bottom. For a quick check, run Chapter 6. Its PDF example finds Atlas at 37 ms and Orion at 42 ms and prints the source page for each value.
+Open a notebook from the table and run the cells from top to bottom. For a quick check, run Chapter 8’s final exercise. It compares adapter ranks 1, 2, and 4. The rank-2 adapter uses 120 trainable values and fits the synthetic update more closely than rank 1.
+
+## Data I used
+
+In Chapter 7, I used the all-agree subset of Financial PhraseBank. I split the data before balancing the training set so validation and test kept their original class proportions. The notebook caches the downloaded archive in `.data/`. The response-model exercises in Chapter 7 and the adapter experiments in Chapter 8 use synthetic examples. [Financial PhraseBank dataset](https://huggingface.co/datasets/takala/financial_phrasebank)
 
 ## Sources and attribution
 
@@ -59,4 +65,4 @@ Open a notebook from the table and run the cells from top to bottom. For a quick
 
 I followed the book’s chapter sequence and cited the relevant pages in each notebook. I used AI assistance to develop the reproductions, draft the explanations, and check the code. [Manning book page](https://www.manning.com/books/transformers-in-action) · [Author’s companion examples](https://github.com/Nicolepcx/Transformers-in-Action)
 
-I used the examples below for the numbered notebook layout and the linked chapter table. [Grokking Deep Learning example](https://github.com/farrelrassya/GrokkingDeepLearning) · [Transformers in Action assignment example](https://github.com/farrelrassya/Transformers-in-action) · [Scikit-learn Cookbook example](https://github.com/ReLyf47/scikit-learn-cookbook)
+I used the examples below for the numbered notebook layout and the linked chapter table. [Grokking Deep Learning example](https://github.com/farrelrassya/GrokkingDeepLearning) · [Transformers in Action assignment example](https://github.com/farrelrassya/Transformers-in-action)
