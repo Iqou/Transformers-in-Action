@@ -1,6 +1,6 @@
 # Transformers in Action
 
-For Task 3, I worked through Chapters 1–8 of Nicole Koenigstein’s *Transformers in Action*. I started with attention and built an encoder and decoder forward pass in NumPy. After experimenting with text generation and retrieval, I trained small specialist models and tested how adapter rank and quantization affected a controlled training problem. Each notebook includes my notes, saved outputs, and a worked exercise.
+For Task 3, I worked through Chapters 1–9 of Nicole Koenigstein’s *Transformers in Action*. I started with attention and built an encoder and decoder forward pass in NumPy. After experimenting with text generation and retrieval, I trained small specialist models and tested how adapter rank and quantization affected a controlled training problem. Each notebook includes my notes, saved outputs, and a worked exercise.
 
 ## Part 1 · Foundations of modern transformer models
 
@@ -24,10 +24,11 @@ For Task 3, I worked through Chapters 1–8 of Nicole Koenigstein’s *Transform
 | 06 | [Multimodal models](Chapter_06_multimodal_models.ipynb) | Turned images, video, and audio into feature sequences. I rendered a generated PDF, then retrieved and compared two table regions with their page numbers. |
 | 07 | [Efficient and specialized small language models](Chapter_07_efficient_and_specialized_small_language_models.ipynb) | Trained a small encoder for Financial PhraseBank sentiment classification and checked macro F1 against a majority-label baseline. I also fine-tuned two small response models for empathetic replies and English–Spanish translation. |
 | 08 | [Training and evaluating large language models](Chapter_08_training_and_evaluating_llms.ipynb) | Ran a hyperparameter sweep and selected the checkpoint on validation data. I compared LoRA ranks and tried weight decomposition, 4-bit packing, and low-rank calibration. |
+| 09 | [Optimizing and scaling large language models](Chapter_09_optimizing_and_scaling_llms.ipynb) | Compared pruning and output sharding, then checked that cached attention matched full-prefix recomputation. I measured how a four-token cache window changed the output. |
 
 ## How I ran the notebooks
 
-I ran the eight notebooks on a CPU using Python 3.9.13. I used NumPy for the numerical examples and Matplotlib for plots. Chapters 3, 5, 7, and 8 also use PyTorch, and Chapter 6 uses pypdfium2 to render PDF pages. The notebooks run without model downloads or API keys. Chapter 7 needs internet access to fetch its dataset on the first run.
+I ran the notebooks on a CPU using Python 3.9.13. I used NumPy for the numerical examples and Matplotlib for plots. Chapters 3, 5, 7, and 8 also use PyTorch, and Chapter 6 uses pypdfium2 to render PDF pages. The notebooks run without model downloads or API keys. Chapter 7 needs internet access to fetch its dataset on the first run.
 
 ~~~bash
 git clone https://github.com/Iqou/Transformers-in-Action.git
@@ -53,7 +54,7 @@ Open a notebook from the table and run the cells from top to bottom. For a quick
 
 ## Data I used
 
-In Chapter 7, I used the all-agree subset of Financial PhraseBank. I split the data before balancing the training set so validation and test kept their original class proportions. The notebook caches the downloaded archive in `.data/`. The response-model exercises in Chapter 7 and the adapter experiments in Chapter 8 use synthetic examples. [Financial PhraseBank dataset](https://huggingface.co/datasets/takala/financial_phrasebank)
+In Chapter 7, I used the all-agree subset of Financial PhraseBank. I split the data before balancing the training set so validation and test kept their original class proportions. The notebook caches the downloaded archive in `.data/`. The response-model exercises in Chapter 7 and the adapter experiments in Chapter 8 use synthetic examples. Chapter 9 also uses synthetic inputs. [Financial PhraseBank dataset](https://huggingface.co/datasets/takala/financial_phrasebank)
 
 ## Sources and attribution
 
